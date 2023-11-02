@@ -1,0 +1,9 @@
+category:
+  - name: original design
+    weight: 1
+  - name: associate 
+    weight: 2
+  - name: relighter 
+    weight: 3 
+  - name: programmer 
+    weight: 4 
