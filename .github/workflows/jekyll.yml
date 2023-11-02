@@ -7,33 +7,40 @@ on:
 
 jobs:
   jekyll:
-    runs-on: ubuntu-16.04
+    runs-on: ubuntu-22.04
     steps:
-    - uses: actions/checkout@v2
+      ### PREP ###
+      - name: Checkout repo
+        uses: actions/checkout@v2.3.1
+        with:
+          persist-credentials: false # needed for JamesIves/github-pages-deploy-action
 
-    # Use GitHub Actions' cache to shorten build times and decrease load on servers
-    - uses: actions/cache@v1
-      with:
-        path: vendor/bundle
-        key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
-        restore-keys: |
-          ${{ runner.os }}-gems-
+      ### RUBY ###
+      - name: Install Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 2.7
+      - name: Cache Ruby gems
+        id: cache-gems
+        uses: actions/cache@v2
+        with:
+          path: vendor/bundle
+          key: ${{ runner.os }}-gems-1-${{ hashFiles('Gemfile.lock') }}
+      - name: Set deployment flag 
+        run: bundle config set --local deployment 'true' 
+      - name: Set Ruby gems directory
+        run: bundle config path vendor/bundle
+      - name: Install Ruby gems
+        run: bundle install --jobs 4 --retry 3
 
-    # Standard usage
-    - uses:  helaili/jekyll-action@master
-      env:
-        JEKYLL_PAT: ${{ secrets.JEKYLL_PAT }}
+      ### BUILD ###
+      - name: Build Jekyll 
+        run: bundle exec jekyll build 
 
-    # Specify the Jekyll source location as a parameter
-    # - uses: helaili/jekyll-action@2.0.4
-    #   env:
-    #     JEKYLL_PAT: ${{ secrets.JEKYLL_PAT }}
-    #   with:
-    #     jekyll_src: 'sample_site'
-
-    # Specify the target branch (optional)
-    - uses: helaili/jekyll-action@2.0.4
-      env:
-        JEKYLL_PAT: ${{ secrets.JEKYLL_PAT }}
-      with:
-        target_branch: 'gh-pages'
+      ### DEPLOY ###
+      # Uncomment this for your repository.
+      # - name: Publish to GH Pages 🚀
+      #   uses: JamesIves/github-pages-deploy-action@4.4.0
+      #   with:
+      #     branch: gh-pages # The branch the action should deploy to.
+      #     folder: _site # The folder the action should deploy.
