@@ -36,7 +36,8 @@ sass:
     style: expanded 
     load_paths:
       - _sass 
-      - vendor/bundle/ruby/*/gems/bootstrap*/assets/stylesheets/
+      - vendor/bundle/ruby/*/gems/bootstrap*/assets/stylesheets/ # GitHub Pages/Action 
+      - /opt/build/cache/bundle/ruby/*/gems/bootstrap*/assets/stylesheets/ #Netlify 
 
 collections:
   content:
