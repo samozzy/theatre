@@ -1,73 +1,179 @@
 - title: Uncanny
   role: Lighting Programmer
+  genre: theatre 
   original_designer: Jai Marjoria
+  photos: false 
   company: Tilted Sessions
   venue: Leicester Curve Studio & UK Tour
   date: 2023-09-01 
   category: programmer
+  team:
+    - role: Director
+      name: Sam Hodges 
+    - role: Set Designer 
+      name: Zoe Hurwitz
+    - role: Lighting Designer 
+      name: Jai Marjoria
+    - role: Sound Designer 
+      name: Alexandra Faye Braithwaite
+    - role: Video Designer 
+      name: Zakk Hein 
 - title: The Lost Spells
   company: Goblin Theatre / Polka / Watford Palace 
   venue: Polka Theatre
   role: Associate Lighting Designer
+  genre: theatre
+  subgenre: childrens 
   original_designer: Sherry Coenen
   date: 2023-02-01
+  photos: false 
   category: associate
+  team: 
+    - role: Director
+      name: Andy Barry 
+    - role: Producer 
+      name: Matt Borgatti 
+    - role: Set Designer
+      name: Hannah Sibai 
+    - role: Lighting Designer
+      name: Sherry Coenen
+    - role: Sound Designer 
+      name: Daniel Frost 
 - title: Dance No 2
   company: The Place 
   venue: South East Dance 
   role: Relighter
+  photos: false 
+  genre: dance 
   original_designer: Edward Saunders 
   date: 2023-06-01
   category: relighter
+  team: 
+    - role: Choreographer 
+      name: Sivan Rubinstein 
+    - role: Producer 
+      name: Emilie Labourey
 - title: "Abandoman: Future Fest"
   company: Abandoman
-  venue: "Underbelly Udderbelly"
+  venue: Underbelly Udderbelly
   role: Associate Lighting Designer
+  photos: false 
+  genre: theatre 
+  subgenre: comedy
   original_designer: Clancy Flynn
   date: 2023-08-01
   category: associate
 - title: "Barbara"
   company: Mark Croasdale
-  venue: "The Edge Arts Centre"
+  venue: The Edge Arts Centre
+  genre: theatre 
   role: Lighting Designer
   date: 2023-06-01
   category: original design
+  team:
+    - role: Writer & Director 
+      name: Mark Croasdale
+    - role: Designer 
+      name: Hannah Sibai 
 - title: A Christmas Carol 
   company: Hull Truck 
   venue: Hull Truck Theatre 
   role: Associate Lighting Designer
+  photos_dir: acc 
+  genre: theatre 
   original_designer: Joshua Carr 
   date: 2022-12-01 
   category: associate
+  team: 
+    - role: Director 
+      name: Sameena Hussain 
+    - role: Producer 
+      name: Adam Pownall 
+    - role: Designer 
+      name: Hayley Grindle 
+    - role: Associate Designer 
+      name: Toots Butcher
+    - role: Lighting Designer 
+      name: Joshua Carr 
+    - role: Lighting Programmer 
+      name: Jessie Addinall 
+    - role: Sound Designer 
+      name: Ed Clarke 
+    - role: Sound Programmer 
+      name: Tom Smith  
 - title: "Stranger Sings!"
   company: The Vaults 
-  venue: "The Vaults"
+  venue: The Vaults
   role: Associate Lighting Designer
+  genre: musical 
   original_designer: Clancy Flynn
-  date: 2022-09-01 
+  date: 2022-10-01 
   category: associate
+  team: 
+    - role: Director 
+      name: Ellis Kerkhoven
+    - role: Musical Supervisor
+      name: Adam Gerber
+    - role: Producer
+      name: Susannah Bond
+    - role: Production Manager 
+      name: Kieron Vanstone 
+    - role: Sound Designer 
+      name: Rich Carter 
 - title: "Stranger Sings UK Tour"
-  company: The Vaults 
-  venue: "The Vaults"
+  company: The Vaults / Ellis Live
+  venue: UK Tour
   role: Head of Lighting
+  genre: musical 
   original_designer: Clancy Flynn
+  photos: false 
   date: 2023-09-01 
   category: relighter
+  team: 
+    - role: Director 
+      name: Ellis Kerkhoven
+    - role: Musical Supervisor
+      name: Adam Gerber
+    - role: Producer
+      name: Susannah Bond
+    - role: Production Manager 
+      name: Kieron Vanstone 
+    - role: Sound Designer 
+      name: Rich Carter 
 - title: Trainspotting Live 
   company: Seabright Productions 
   venue: Edinburgh & UK Tour 
+  photos: false 
+  genre: theatre 
   role: Relighter 
   original_designer: Clancy Flynn
   date: 2022-08-01 
   category: relighter
+  team: 
+    - role: Director 
+      name: Ben Anderson 
+    - role: Co-Director 
+      name: Greg Esplin 
+    - role: Producer 
+      name: James Seabright
+    - role: Production Manager 
+      name: Pete Rickards / e-stage 
+    - role: Lighting Designer 
+      name: Clancy Flynn 
+    - role: Sound Designer 
+      name: Tom Lishman 
 - title: "Boy's Khaya"
   venue: UK Tour 
   role: Relighter 
+  genre: dance
+  photos: false 
   original_designer: Sherry Coenen
   date: 2021-09-01 
   category: relighter
 - title: THEM 2023
+  photos_dir: them 
   role: Lighting Programmer & Relighter 
+  genre: dance
   original_designer: Chloe Kenward
   company: Body Politic
   venue: UK Tour 
@@ -75,61 +181,101 @@
   category: programmer
 - title: THEM 2022
   role: Associate Lighting Designer & Relighter
+  genre: dance 
   original_designer: Chloe Kenward
+  photos: false 
   company: Body Politic 
   venue: UK Tour 
   date: 2022-02-01 
   category: associate  
 - title: "Romeo & Juliet"
   role: Lighting Programmer 
+  genre: theatre 
   original_designer: Richard Statham
+  photos: false 
   company: Lakeside Arts 
   venue: Lakeside Arts 
   date: 2023-05-01
   category: programmer 
+  team:
+    - role: Director 
+      name: Nic Harvey 
+    - role: Producer 
+      name: Shona Powell 
+    - role: Designer 
+      name: Emily Bonnet 
 - title: DNA
   role: Lighting Programmer 
+  genre: theatre 
   original_designer: Richard Statham
   company: Lakeside Arts 
   venue: Lakeside Arts 
   date: 2022-05-01
   category: programmer 
+  team: 
+    - role: Director 
+      name: Nic Harvey 
+    - role: Producer
+      name: Shona Powell
 - title: Choose Your Fighter 2023
   role: Production Manager & Lighting Designer 
+  photos_dir: cyf 
+  genre: theatre 
   company: Votive Theatre
   venue: Camden People's Theatre 
   date: 2023-05-01 
   category: original design
+  team: 
+    - role: Director 
+      name: Amy Crighton 
+    - role: Writer 
+      name: Katrina Bennett 
+    - role: Producer 
+      name: Jade Parkin 
+    - role: Set & Costume Designer 
+      name: Lucy Sneddon 
+    - role: Sound Designer 
+      name: Rafaella Pancucci 
 - title: Choose Your Fighter 2022
   role: Production Manager & Lighting Designer 
+  photos_dir: cyf 
+  genre: theatre 
   company: Votive Theatre
   venue: Leicester Curve
   date: 2022-04-01 
   category: original design
 - title: Full Moon
   role: Lighting Designer 
+  genre: spoken word 
   company: GOBS Collective
   venue: Nonsuch Studios 
   date: 2022-05-01 
   category: original design 
+  photos: false 
 - title: Bull 
   role: Lighting Designer 
+  genre: theatre 
   company: Sonderous Theatre 
   venue: Crescent Studio 
   date: 2022-02-01 
   category: original design 
 - title: Doctor Faustus 
+  photos_dir: faustus
   role: Lighting Designer 
+  genre: theatre 
   venue: The Nottingham New Theatre 
   date: 2018-11-01 
   category: original design
 - title: Salomé
   role: Lighting Designer 
+  genre: theatre 
   venue: The Nottingham New Theatre 
   date: 2018-05-01 
   category: original design
 - title: Pomona 
   role: Lighting Designer 
+  photos: false 
+  genre: theatre 
   company: The Nottingham New Theatre
   venue: NSDF @ deMontfort University
   date: 2018-04-01 
