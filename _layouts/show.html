@@ -61,7 +61,7 @@ layout: outer
 				<div class="row">
 					<div class="col-12">
 						<p class="lead">{{ page.company }}</p>
-						<p>{{ page.venue }} <br> {{ page.date | date: "%b %Y" }}</p>
+						<p>{{ page.venue }} <br> {{ page.date | date: "%B %Y" }}</p>
 						<ul class="list-unstyled">
 							{% for person in page.team %}
 								<li><strong>{{ person.role }}:</strong> {{ person.name }}</li>
