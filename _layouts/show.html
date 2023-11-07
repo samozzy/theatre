@@ -1,0 +1,76 @@
+---
+layout: outer
+---
+
+{% contentfor hero-image %}
+	{% include show/get-hero-image.html show=page %}
+	<div class="row vh-50 show-hero-image" style="background-image:url({{- hero_image | strip -}});">
+		<div class="order-1 order-md-2 col-6 col-md-2 mx-auto me-md-0 pt-3 text-center text-md-end" style="z-index:10;">
+			<a class="btn btn-primary rounded-0" href="{% link _content/index.md %}">All shows</a>
+		</div>
+		<div class="order-2 order-md-1 col-12 col-md-10 col-lg-9 col-xl-8 mt-5 offset-md-1 offset-xl-2 pt-5 text-center text-light words">
+			{% if page.role and page.role != empty %}
+						<h1 class="small">{{ page.role }}</h1>
+						<hr class="w-50 mx-auto">
+				{% endif %}
+				<h1 class="display-1 fw-regular">
+					{{ page.title }}
+				</h1>
+		</div>
+	</div>
+{% endcontentfor %}
+
+{% contentfor content %}
+	<div class="container py-4">
+		<div class="row">
+			<div class="col-12 col-md-8 col-xl-7 mx-auto">
+				{% capture photo_path %}static/shows/{{ page.date | date: '%Y-%m' }}-{{ page.photos_dir | default: page.title | slugify: 'latin' }}{% endcapture %}
+				{% assign photo_set = '' | split : '' %}
+				{% directory path: '{{ photo_path }}' %}
+					{% assign photo_set = photo_set | push: file.url %}
+				{% enddirectory %}
+				{% assign show_slug = page.title | slugify | replace: '-', '_' %}
+					<div id="{{ show_slug }}_carousel" class="carousel slide">
+						<div class="carousel-inner">
+							{% for photo in photo_set %}
+								<div class="carousel-item {% if forloop.first %}active{% endif %}">
+									<div class="ratio ratio-4x3">
+										<img src="{{ photo }}" class="d-block w-100">
+									</div>
+								</div>
+							{% endfor %}
+						</div>
+						<button class="carousel-control-prev" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="prev">
+							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Previous</span>
+						</button>
+						<button class="carousel-control-next" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="next">
+							<span class="carousel-control-next-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Next</span>
+						</button>
+					</div>
+				<div class="row py-2">
+					{% for photo in photo_set %}
+						<div class="col-2 mb-2">
+							<div class="ratio ratio-1x1">
+								<img src="{{ photo }}" class="carousel-thumbnail" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide-to="{{ forloop.index0 }}">
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+				<div class="row">
+					<div class="col-12">
+						<p class="lead">{{ page.company }}</p>
+						<p>{{ page.venue }} <br> {{ page.date | date: "%b %Y" }}</p>
+						<ul class="list-unstyled">
+							{% for person in page.team %}
+								<li><strong>{{ person.role }}:</strong> {{ person.name }}</li>
+							{% endfor %}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endcontentfor %}
+
