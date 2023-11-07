@@ -31,43 +31,33 @@
 @import "bootstrap/mixins";
 @import "bootstrap/utilities";
 
-.hero-image {
+.vh-50 {
     height: 50vh !important;
 }
 .vh-75 {
     height: 75vh !important;
 }
 
+.hero-image, .show-hero-image {
     background-repeat: no-repeat;
     background-color: #090B0A;
     box-shadow: inset 0 0 100px black; 
     background-size: cover;
-    background-position: -25vw 15%;
     position: relative;
-    &::after {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; bottom: 0; right: 0;
-        background: linear-gradient(150deg, transparent 50%, #090B0A 95%);
-        mix-blend-mode: soft-light;
-        @include media-breakpoint-up(lg) {
-            background: linear-gradient(90deg, transparent 20%, #090B0A 80%);
-            mix-blend-mode: luminosity;
-        }
-        @include media-breakpoint-up(xl){
-            mix-blend-mode: color-burn;
-        }
-        // lower: something else 
-    }
     .words {
         @extend .h1;
         line-height: 2 !important;
         letter-spacing: 1px !important;
         strong {
-            font-size: 4rem;
+            @extend .display-1;
+            font-weight: bold !important;
         }
         em {
             @extend .fs-2;
+        }
+        span {
+            @extend .fs-5;
+            text-outline: black;
         }
 
         z-index: 90;
@@ -85,6 +75,54 @@
         -webkit-text-fill-color: transparent;
         -moz-text-fill-color: transparent;
         -webkit-text-fill-color: transparent;
+    }
+}
+.hero-image {
+    background-position: -25vw 15%;
+    @include media-breakpoint-down(sm){
+        background-position: 45% 15%;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        background: linear-gradient(150deg, transparent 50%, #090B0A 95%);
+        mix-blend-mode: soft-light;
+        @include media-breakpoint-up(lg) {
+            background: linear-gradient(90deg, transparent 20%, #090B0A 80%);
+            mix-blend-mode: luminosity;
+        }
+        @include media-breakpoint-up(xl){
+            mix-blend-mode: color-burn;
+        }
+        // lower: something else 
+    }
+}
+.show-hero-image {
+    background-position: center 40%;
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        background: rgb(70 0 155 / 70%);
+    }
+}
+.carousel {
+    background: gray;
+    .carousel-item img {
+        object-fit: contain;
+    }
+}
+.carousel-thumbnail {
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.lead a {
+    text-decoration: none;
+    &:hover, &:focus, &:active, &:focus-within {
+        text-decoration: underline;
     }
 }
 
