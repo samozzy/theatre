@@ -26,7 +26,7 @@ layout: outer
 
       <div class='row {% cycle "bg-stripe-navy", "bg-stripe-purple" %} g-4 pb-5 {% if forloop.index == 1 %}pt-4{% endif %}'>
         <div class="col-12">
-          <h3 class="text-center category-title fs-2 mb-0">{{ role_name }}</h3>
+          <h3 class="text-center category-title fs-2 mb-0"><a href="{{ role.name | datapage_url: "" }}" class="link-role-title">{{ role_name }}</a></h3>
         </div>
 
         {% for project in role_projects %}
