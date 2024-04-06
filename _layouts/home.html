@@ -40,9 +40,9 @@ layout: outer
           </div>
         {% endfor %}
         {% if role_projects.size > 6 %}
-          <div class="col-12 text-center">
-            <a class="btn-show-more btn btn-primary w-25 rounded-0" href="{{ role.name | datapage_url: "" }}">
-              Show more
+          <div class="col-12 col-md-6 offset-md-3 col-xl-4 offset-xl-4 text-center px-4">
+            <a class="btn-show-more btn btn-outline-primary w-100 rounded-0" href="{{ role.name | datapage_url: "" }}">
+              See all
             </a>
           </div>
         {% endif %}
