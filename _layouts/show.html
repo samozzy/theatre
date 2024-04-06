@@ -5,8 +5,10 @@ layout: outer
 {% contentfor hero-image %}
 	{% include show/get-hero-image.html show=page %}
 	<div class="row vh-50 show-hero-image" style="background-image:url({{- hero_image | strip -}});">
-		{% include nav.html %}
-		<div class="order-2 order-md-1 col-12 col-md-10 col-lg-9 col-xl-8 mt-5 offset-md-1 offset-xl-2 pt-5 text-center text-light words">
+	    <div class="hero-navigation" style="z-index:10;">
+	      {% include nav.html %}
+	    </div>
+		<div class="hero-title">
 			{% if page.role and page.role != empty %}
 					{% assign page_role = site.data.roles | where: "lookup", page.role | first %}
 					{% unless page_role %}

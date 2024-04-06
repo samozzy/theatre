@@ -5,8 +5,10 @@ layout: outer
 {% contentfor hero-image %}
   {% include show/get-hero-image.html %}
   <div class="row vh-50 show-hero-image" style="background-image:url({{ hero_image }});">
-    {% include nav.html %}
-    <div class="order-2 order-md-1 col-12 col-md-10 col-lg-9 col-xl-8 offset-md-1 offset-xl-2 mt-md-5 pt-md-5 {% if page.layout == 'home' %}mx-lg-1 ms-lg-auto text-lg-end{% endif %} text-center text-light words">
+    <div class="hero-navigation" style="z-index:10;">
+      {% include nav.html %}
+    </div>
+    <div class="hero-title">
       <h1 class="display-1 fw-regular">
         {{ page.display | default: page.title }}
       </h1>
