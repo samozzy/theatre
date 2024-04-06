@@ -1,0 +1,12 @@
+{% if include.show %}
+	{% assign show = include.show %}
+	{% capture hero_image %}
+		{% unless show.photos == false %}
+			{% link /static/shows/{{ show.date | date: '%Y-%m' }}-{{ show.photos_dir | default: show.title | slugify: 'latin' }}/hero.jpg %}
+		{% else %}
+			{% link {{ site.default_hero_image }} %}
+		{% endunless %}
+	{% endcapture %}
+{% else %}
+	{% capture hero_image %}{% link {{ site.default_hero_image }} %}{% endcapture %}
+{% endif %}
