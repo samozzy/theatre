@@ -10,7 +10,7 @@ hero_image: "/static/shows/2021-04-drag-quiz/hero.jpg"
 	{% assign role_name = role.display | default: role.name %}
 	{% assign role_projects = site.data.projects | where_exp: "project", "project.role contains role_lookup" | where_exp: "project", "project.photos!=false" | sort: "date" | reverse %}
 
-	<div class="container-fluid p-4 mt-4">
+	<div class="container-fluid bg-stripe-purple p-4 pt-5">
 		<div class="row">
 			{% for project in role_projects %}
 				<div class="card-col card-col-{{ role_name | slugify }} col-12 col-md-6 col-xl-4 mb-4">
