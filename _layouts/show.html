@@ -27,7 +27,7 @@ layout: outer
 {% endcontentfor %}
 
 {% contentfor content %}
-	<div class="container py-4">
+	<div class="container-fluid py-4 bg-midnight">
 		<div class="row">
 			<div class="col-12 col-md-8 col-xl-7 mx-auto">
 				{% capture photo_path %}static/shows/{{ page.date | date: '%Y-%m' }}-{{ page.photos_dir | default: page.title | slugify: 'latin' }}{% endcapture %}
@@ -36,26 +36,26 @@ layout: outer
 					{% assign photo_set = photo_set | push: file.url %}
 				{% enddirectory %}
 				{% assign show_slug = page.title | slugify | replace: '-', '_' %}
-					<div id="{{ show_slug }}_carousel" class="carousel slide">
-						<div class="carousel-inner">
-							{% for photo in photo_set %}
-								<div class="carousel-item {% if forloop.first %}active{% endif %}">
-									<div class="ratio ratio-4x3">
-										<img src="{{ photo }}" class="d-block w-100">
-									</div>
+				<div id="{{ show_slug }}_carousel" class="carousel slide">
+					<div class="carousel-inner">
+						{% for photo in photo_set %}
+							<div class="carousel-item {% if forloop.first %}active{% endif %}">
+								<div class="ratio ratio-4x3">
+									<img src="{{ photo }}" class="d-block w-100">
 								</div>
-							{% endfor %}
-						</div>
-						<button class="carousel-control-prev" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="prev">
-							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-							<span class="visually-hidden">Previous</span>
-						</button>
-						<button class="carousel-control-next" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="next">
-							<span class="carousel-control-next-icon" aria-hidden="true"></span>
-							<span class="visually-hidden">Next</span>
-						</button>
+							</div>
+						{% endfor %}
 					</div>
-				<div class="row py-2">
+					<button class="carousel-control-prev" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="prev">
+						<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Previous</span>
+					</button>
+					<button class="carousel-control-next" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="next">
+						<span class="carousel-control-next-icon" aria-hidden="true"></span>
+						<span class="visually-hidden">Next</span>
+					</button>
+				</div>
+				<div class="row my-3 py-2">
 					{% for photo in photo_set %}
 						<div class="col-2 mb-2">
 							<div class="ratio ratio-1x1">
@@ -66,8 +66,8 @@ layout: outer
 				</div>
 				<div class="row">
 					<div class="col-12">
-						<p class="lead">{{ page.company }}</p>
-						<p>{{ page.venue }} <br> {{ page.date | date: "%B %Y" }}</p>
+						<p class="lead">{{ page.company | default: page.venue }}</p>
+						<p>{% if page.venue and page.company and page.company != page.venue %}{{ page.venue }} <br> {% endif %}{{ page.date | date: "%B %Y" }}</p>
 						<ul class="list-unstyled">
 							{% for person in page.team %}
 								<li><strong>{{ person.role }}:</strong> {{ person.name }}</li>
