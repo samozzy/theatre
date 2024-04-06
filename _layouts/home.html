@@ -1,12 +1,15 @@
-{% include head.html %}
-    <div class="container-fluid">
+---
+layout: outer
+---
+{% contentfor hero-image %}
       <div class="row vh-100 hero-image" style="background-image:url({% link static/img/the-effect.jpg %});">
         <div class="col-12 col-md-10 col-lg-9 col-xl-8 mt-5 pt-5 mt-xl-auto mb-xl-auto pt-xl-0 pb-lg-5 mx-auto mx-lg-1 ms-lg-auto text-center text-lg-end text-light words">
           {{ content | markdownify }}
         </div>
       </div>
-    </div>
-    <div class="container-fluid">
+{% endcontentfor %}
+{% contentfor content %}
+  <div class="container-fluid">
       {% if site.data.category-weights %}
         {% assign categories = site.data.category-weights.category | sort: "weight" %}
       {% else %}
@@ -54,6 +57,4 @@
             </div>
           {% endfor %}
         </div>
-      {% endfor %}
-    </div>
-{% include foot.html %}
+{% endcontentfor %}
