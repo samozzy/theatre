@@ -1,0 +1,12 @@
+- name: Lighting Designer
+  order: 1
+- name: Associate
+  display: Associate Lighting Designer 
+  lookup: Associate LD
+  order: 2
+- name: Lighting Programmer 
+  order: 3
+- name: Relighter
+  order: 4
+- name: Production Manager
+  order: 5

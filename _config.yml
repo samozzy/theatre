@@ -53,5 +53,9 @@ page_gen:
     name_expr: record['title'].gsub('.','')
     dir: '/show' 
     filter_condition: "record['photos'] != false"
+  - data: 'roles'
+    template: 'role'
+    name: 'name'
+    dir: '/'
 
 default_hero_image: "/static/img/the-effect.jpg"

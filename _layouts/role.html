@@ -1,0 +1,22 @@
+---
+layout: default 
+--- 
+
+{% contentfor content %}
+
+	{% assign role = site.data.roles | where_exp: "role", "role.name == page.title" | first %}
+	{% assign role_lookup = role.lookup | default: role.name %}
+	{% assign role_name = role.display | default: role.name %}
+	{% assign role_projects = site.data.projects | where_exp: "project", "project.role contains role_lookup" | where_exp: "project", "project.photos!=false" | sort: "date" | reverse %}
+
+	<div class="container-fluid p-4 mt-4">
+		<div class="row">
+			{% for project in role_projects %}
+				<div class="card-col card-col-{{ role_name | slugify }} col-12 col-md-6 col-xl-4 mb-4">
+					{% include show/show-card.html project=project %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+
+{% endcontentfor %}
