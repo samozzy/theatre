@@ -1,0 +1,38 @@
+{% assign project = include.project %}
+{% assign project_link = project.title | datapage_url: 'show' | prepend: "/" %}
+{% if project.company and project.company != empty %}{% assign has_company = true %}{% else %}{% assign has_company = false %}{% endif %}
+{% if project.venue and project.venue != empty %}{% assign has_venue = true %}{% else %}{% assign has_venue = false %}{% endif %}
+<div class="card h-100 rounded-0 border-0 mx-2 bg-transparent">
+  <div class="card-header border-0 m-0 p-3 rounded-0 photo-frame">
+    {% include show/get-hero-image.html show=project %}
+      <a href="{{ project_link }}">
+    <div class="ratio ratio-16x9">
+      <div class="w-100 shadow" style="background-image:url('{{ hero_image | strip }}');background-position: center;background-size: cover;"></div>
+    </div>
+      </a>
+  </div>
+  <div class="card-body ps-0 pe-1">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 px-1">
+          <p class="lead"><a href="{{ project_link }}">{{ project.title }}</a></p>
+          <hr class="w-75 my-2">
+        </div>
+      </div>
+      <div class="row justify-content-between">
+        <div class="col-auto px-1">
+          {% if has_company or has_venue %}
+            <p>
+              {{ project.company }}
+              {% assign the_company = project.company | strip %}
+              {% assign the_venue = project.venue | strip %}
+              {% if has_company and has_venue and the_company != the_venue %}<br>{% endif %}
+              {% if the_company != the_venue %}{{ project.venue }}{% endif %}
+            </p>
+          {% endif %}
+        </div>
+        <div class="col-auto">{{ project.date | date: "%b %Y" }}</div>
+      </div>
+    </div>
+  </div>
+</div>
