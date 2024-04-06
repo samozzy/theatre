@@ -13,11 +13,15 @@ layout: outer
 						{% assign page_role = site.data.roles | where: "name", page.role | first %}
 					{% endunless %}
 					<h1 class="small">{{ page_role.display | default: page_role.name | default: page.role }}</h1>
-						<hr class="w-50 mx-auto">
-				{% endif %}
-				<h1 class="display-1 fw-regular">
-					{{ page.title }}
-				</h1>
+					<hr class="w-50 mx-auto">
+			{% endif %}
+			<h1 class="display-1 fw-regular">
+				{{ page.title }}
+			</h1>
+			{% if page.original_designer and page.original_designer != empty %}
+				<hr class="w-25 mx-auto">
+				<p class="h5 my-0"><em>Original Lighting Design by {{ page.original_designer }}</em></p>
+			{% endif %}
 		</div>
 	</div>
 {% endcontentfor %}
