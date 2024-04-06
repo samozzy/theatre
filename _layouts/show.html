@@ -8,7 +8,11 @@ layout: outer
 		{% include nav.html %}
 		<div class="order-2 order-md-1 col-12 col-md-10 col-lg-9 col-xl-8 mt-5 offset-md-1 offset-xl-2 pt-5 text-center text-light words">
 			{% if page.role and page.role != empty %}
-						<h1 class="small">{{ page.role }}</h1>
+					{% assign page_role = site.data.roles | where: "lookup", page.role | first %}
+					{% unless page_role %}
+						{% assign page_role = site.data.roles | where: "name", page.role | first %}
+					{% endunless %}
+					<h1 class="small">{{ page_role.display | default: page_role.name | default: page.role }}</h1>
 						<hr class="w-50 mx-auto">
 				{% endif %}
 				<h1 class="display-1 fw-regular">
