@@ -14,7 +14,11 @@ layout: outer
 					{% unless page_role %}
 						{% assign page_role = site.data.roles | where: "name", page.role | first %}
 					{% endunless %}
-					<h1 class="small">{{ page_role.display | default: page_role.name | default: page.role }}</h1>
+					<h1 class="small">
+						{% if page_role %}<a href="{{ page_role.name | datapage_url: '' }}" class="link-role-title">{% endif %}
+							{{ page_role.display | default: page_role.name | default: page.role }}
+						{% if page_role %}</a>{% endif %}
+					</h1>
 					<hr class="w-50 mx-auto">
 			{% endif %}
 			<h1 class="display-1 fw-regular">
@@ -29,7 +33,7 @@ layout: outer
 {% endcontentfor %}
 
 {% contentfor content %}
-	<div class="container-fluid py-4 bg-midnight">
+	<div class="container-fluid py-4 bg-stripe-navy">
 		<div class="row">
 			<div class="col-12 col-md-8 col-xl-7 mx-auto">
 				{% capture photo_path %}static/shows/{{ page.date | date: '%Y-%m' }}-{{ page.photos_dir | default: page.title | slugify: 'latin' }}{% endcapture %}
