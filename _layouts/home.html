@@ -2,59 +2,51 @@
 layout: outer
 ---
 {% contentfor hero-image %}
-      <div class="row vh-100 hero-image" style="background-image:url({% link static/img/the-effect.jpg %});">
-        <div class="col-12 col-md-10 col-lg-9 col-xl-8 mt-5 pt-5 mt-xl-auto mb-xl-auto pt-xl-0 pb-lg-5 mx-auto mx-lg-1 ms-lg-auto text-center text-lg-end text-light words">
-          {{ content | markdownify }}
-        </div>
-      </div>
+  <div class="row vh-100 hero-image" style="background-image:url({% link static/img/the-effect.jpg %});">
+    <div class="col-12 col-md-10 col-lg-9 col-xl-8 mt-5 pt-5 mt-xl-auto mb-xl-auto pt-xl-0 pb-lg-5 mx-auto mx-lg-1 ms-lg-auto text-center text-lg-end text-light words">
+      {{ content | markdownify }}
+    </div>
+  </div>
 {% endcontentfor %}
 {% contentfor content %}
   <div class="container-fluid">
-      {% if site.data.category-weights %}
-        {% assign categories = site.data.category-weights.category | sort: "weight" %}
-      {% else %}
-        {% assign categories = site.data.projects | map: "category" | uniq %}
-      {% endif %}
+    {% if site.data.roles %}
+      {% assign roles = site.data.roles | sort: "order" %}
+    {% else %}
+      {% assign roles = site.data.projects | map: "role" | uniq %}
+    {% endif %}
 
-      {% assign projects_by_category = site.data.projects | group_by: "category" | sort: "date" %}
+    {% for role in roles %}
+      {% assign role_lookup = role.lookup | default: role.name %}
+      {% assign role_name = role.display | default: role.name %}
+      {% assign role_projects = site.data.projects 
+        | where_exp: "project", "project.role contains role_lookup" 
+        | where_exp: "project", "project.photos != false"
+        | sort: "date" | reverse %}
 
-      {% for category in categories %}
-        <div class='row {% cycle "bg-info", "bg-primary" %} g-4 pb-5 {% if forloop.index == 1 %}pt-4{% endif %}'>
-          <div class="col-12">
-            <h3 class="text-center category-title fs-2 mb-0">{{ category.name }}</h3>
-          </div>
-          {% assign projects = projects_by_category | where: "name", category.name | first %}
-          {% for project in projects.items %}
-            {% assign project_link = project.title | datapage_url: 'show' | prepend: site.baseurl %}
-            {% if project.company and project.company != empty %}{% assign has_company = true %}{% else %}{% assign has_company = false %}{% endif %}
-            {% if project.venue and project.venue != empty %}{% assign has_venue = true %}{% else %}{% assign has_venue = false %}{% endif %}
-            <div class="col-12 col-md-6 col-lg-4">
-              <div class="card shadow-sm h-100 rounded-0">
-                <div class="card-header m-0 p-0">
-                  {% include show/get-hero-image.html show=project %}
-                  <a href="{{ project_link }}"><img src="{{ hero_image }}" alt="{{ project.title }}" width="100%" height="auto"></a>
-                </div>
-                <div class="card-body px-1">
-                  <div class="container-fluid">
-                    <div class="row">
-                      <div class="col-12">
-                        <p class="lead"><a href="{{ project_link }}">{{ project.title }}</a></p>
-                        <hr class="w-75 my-2">
-                      </div>
-                    </div>
-                    <div class="row justify-content-between">
-                      <div class="col-auto">
-                        {% if has_company or has_venue %}
-                          <p>{{ project.company }}
-                            {% if has_company and has_venue and project.venue != project.company %}<br>{% endif %}{{ project.venue }}</p>
-                        {% endif %}
-                      </div>
-                      <div class="col-auto">{{ project.date | date: "%b %Y" }}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          {% endfor %}
+      <div class='row {% cycle "bg-stripe-navy", "bg-stripe-purple" %} g-4 pb-5 {% if forloop.index == 1 %}pt-4{% endif %}'>
+        <div class="col-12">
+          <h3 class="text-center category-title fs-2 mb-0">{{ role_name }}</h3>
         </div>
+
+        {% for project in role_projects %}
+
+          {% assign project_link = project.title | datapage_url: 'show' | prepend: site.baseurl %}
+          {% if project.company and project.company != empty %}{% assign has_company = true %}{% else %}{% assign has_company = false %}{% endif %}
+          {% if project.venue and project.venue != empty %}{% assign has_venue = true %}{% else %}{% assign has_venue = false %}{% endif %}
+
+          <div class="card-col card-col-{{ role.name | slugify }} col-12 col-md-6 col-xl-4 {% if forloop.index > 6 %}d-none extras{% endif %}">
+            {% include show/show-card.html project=project %}
+          </div>
+        {% endfor %}
+        {% if role_projects.size > 6 %}
+          <div class="col-12 text-center">
+            <a class="btn-show-more btn btn-primary w-25 rounded-0" href="{{ role.name | datapage_url: "" }}">
+              Show more
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
 {% endcontentfor %}
