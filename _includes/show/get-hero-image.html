@@ -8,5 +8,5 @@
 		{% endunless %}
 	{% endcapture %}
 {% else %}
-	{% capture hero_image %}{% link {{ site.default_hero_image }} %}{% endcapture %}
+	{% capture hero_image %}{% link {{ page.hero_image | default: layout.hero_image | default: site.default_hero_image }} %}{% endcapture %}
 {% endif %}
