@@ -38,8 +38,8 @@ $photo-frame: rgb(176 188 255 / 15%);
     @extend .link-underline, .link-underline-opacity-0, .link-underline-opacity-75-hover, .link-offset-2;
 }
 
-.link-show-title {
-    @extend .link-hover, .text-bg-dark;
+.link-show-title, .link-role-title {
+    @extend .link-hover, .text-light;
 }
 
 /*!
