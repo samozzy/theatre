@@ -1,0 +1,109 @@
+---
+layout: outer
+---
+
+{% contentfor hero-image %}
+<div class="row vh-50 show-hero-image" style="background-image:url({{- page.hero_image | default: '/static/img/the-effect.jpg' | strip -}});">
+	{% include nav.html %}
+	<div class="order-2 order-md-1 col-12 col-md-10 col-lg-9 col-xl-8 mt-5 offset-md-1 offset-xl-2 pt-5 text-center text-light words">
+		<h1 class="display-1 fw-regular">
+			{{ page.title }}
+		</h1>
+	</div>
+</div>
+{% endcontentfor %}
+
+{% contentfor content %}
+<div class="container py-4">
+	<div class="row" id="top">
+		<div class="col-12 col-md-8 col-xl-7 mx-auto text-center">
+			<btn class="btn btn-primary btn-lg" id="btn_by_role">By Role</btn> <btn class="btn btn-outline-primary btn-lg" id="btn_by_date">By Date</btn>
+		</div>
+	</div>
+	<div class="row" id="credits_by_role">
+		<div class="col-12 col-lg-10 offset-lg-1">
+			{% assign roles = site.data.roles | sort: "order" %}
+			<h5 class="text-center my-4 d-flex flex-row justify-content-between px-2">{% for role in roles %}<a href="#{{ role.name | slugify }}" class="link-hover">{{ role.display | default: role.name }}</a> {% unless forloop.last %}| {% endunless %}{% endfor %}</h5>
+			<div class="table-responsive-lg">
+				<table class="table mx-auto">
+				{% for role in roles %}
+						<thead><tr>
+							<th class="fs-3 pt-4" colspan="3" id="{{ role.name | slugify }}">{{ role.display | default: role.name }}</th>
+							<th class="text-end"><a href="#top" class="link-hover">Top</a></th>
+						</tr></thead>
+						{% assign role_projects = site.data.projects | where_exp: "project", "project.role contains role.name" | sort: "date" | reverse %}
+						<tbody class="table-group-divider">
+							{% for project in role_projects %}
+								<tr>
+									<td>{{ project.date | date: "%B %Y" }}</td>
+									<td>
+										{% if project.photos != false %}<a class="link-show-title fw-bold" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">{{ project.title }}</a>
+										{% else %}<span class="fw-medium">{{ project.title }}</span>{% endif %}
+										{% if project.original_designer %}<br>LD: {{ project.original_designer }}{% endif %}</td>
+									<td>{{ project.company }}{% if project.venue and project.company and project.venue != project.company %} - {% endif %}{% if project.venue != project.company %}{{ project.venue }}{% endif %}</td>
+									<td>
+										{% if project.photos != false %}<a class="link-hover fw-medium" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">See more</a>{% endif %}
+									</td>
+								</tr>
+							{% endfor %}
+						</tbody>
+				{% endfor %}
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="row d-none" id="credits_by_date">
+		<div class="col-12 col-lg-10 offset-lg-1">
+			<div class="table-responsive-lg">
+				<table class="table mx-auto table-sm">
+					{% assign date_projects = site.data.projects | sort: "date" | reverse %}
+					<thead><tr><th class="fs-3" colspan="5">All Credits</th></tr></thead>
+					<thead><tr><th>Date</th><th>Show</th><th>Role</th><th>Company & Venue</th><th></th></tr></thead>
+					<tbody class="table-group-divider">
+						{% for project in date_projects %}
+							<tr>
+								<td>
+									{% assign prev_index = forloop.index0 | minus : 1 %}
+									{% assign prev_date =  date_projects[prev_index].date | date: "%B %Y" %}
+									{% assign project_date = project.date | date: "%B %Y" %}
+									{% if prev_date != project_date %}{{ project.date | date: "%B %Y" }}{% endif %}
+								</td>
+								<td>
+									{% if project.photos != false %}<a class="link-show-title fw-bold" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">{{ project.title }}</a>
+									{% else %}<span class="fw-medium">{{ project.title }}</span>{% endif %}
+								</td>
+								<td>{{ project.role }} {% if project.original_designer %}<br>LD: {{ project.original_designer }}{% endif %}</td>
+								<td>{{ project.company }}{% if project.venue and project.company and project.venue != project.company %}<br>{% endif %}{% if project.venue != project.company %}{{ project.venue }}{% endif %}</td>
+								<td>
+									{% if project.photos != false %}<a class="link-hover fw-medium" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">See more</a>{% endif %}
+								</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+{% endcontentfor %}
+
+{% contentfor page_js %}
+<script>
+	document.getElementById('btn_by_role').addEventListener('click', function(){
+		document.getElementById('credits_by_role').classList.remove('d-none');
+		document.getElementById('credits_by_date').classList.add('d-none');
+		document.getElementById('btn_by_role').classList.add('btn-primary');
+		document.getElementById('btn_by_role').classList.remove('btn-outline-primary')
+		document.getElementById('btn_by_date').classList.remove('btn-primary');
+		document.getElementById('btn_by_date').classList.add('btn-outline-primary')
+	})
+	document.getElementById('btn_by_date').addEventListener('click', function(){
+		document.getElementById('credits_by_role').classList.add('d-none');
+		document.getElementById('credits_by_date').classList.remove('d-none');	
+		document.getElementById('btn_by_date').classList.add('btn-primary')
+		document.getElementById('btn_by_date').classList.remove('btn-outline-primary')
+		document.getElementById('btn_by_role').classList.remove('btn-primary');
+		document.getElementById('btn_by_role').classList.add('btn-outline-primary')	
+	})
+</script>
+{% endcontentfor %}
