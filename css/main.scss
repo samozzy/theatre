@@ -53,14 +53,12 @@
     position: relative;
     .words {
         @extend .h1;
+        @extend .align-self-center, .pb-lg-5;
         line-height: 2 !important;
         letter-spacing: 1px !important;
         strong {
             @extend .display-1;
             font-weight: bold !important;
-        }
-        em {
-            @extend .fs-2;
         }
         span {
             @extend .fs-5;
@@ -70,6 +68,7 @@
         z-index: 90;
         background: linear-gradient(135deg, #3F7997, white);
         @include media-breakpoint-up(lg){
+
             background: linear-gradient(45deg, #3F7997 40%, white);
             -webkit-background-clip: text;
             -moz-background-clip: text;
@@ -107,13 +106,14 @@
     }
 }
 .show-hero-image {
-    background-position: center 40%;
+    background-position: center 30%;
     &::after {
         content: '';
         position: absolute;
         top: 0; left: 0; bottom: 0; right: 0;
         background: rgb(70 0 155 / 70%);
     }
+    @extend .pb-4;
 }
 .carousel {
     background: gray;
