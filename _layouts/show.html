@@ -5,9 +5,7 @@ layout: outer
 {% contentfor hero-image %}
 	{% include show/get-hero-image.html show=page %}
 	<div class="row vh-50 show-hero-image" style="background-image:url({{- hero_image | strip -}});">
-		<div class="order-1 order-md-2 col-6 col-md-2 mx-auto me-md-0 pt-3 text-center text-md-end" style="z-index:10;">
-			<a class="btn btn-primary rounded-0" href="{% link _content/index.md %}">All shows</a>
-		</div>
+		{% include nav.html %}
 		<div class="order-2 order-md-1 col-12 col-md-10 col-lg-9 col-xl-8 mt-5 offset-md-1 offset-xl-2 pt-5 text-center text-light words">
 			{% if page.role and page.role != empty %}
 						<h1 class="small">{{ page.role }}</h1>
