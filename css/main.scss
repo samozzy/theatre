@@ -35,7 +35,7 @@ $photo-frame: rgb(176 188 255 / 15%);
 }
 
 .link-hover {
-    @extend .link-underline, .link-underline-opacity-0, .link-underline-opacity-75-hover;
+    @extend .link-underline, .link-underline-opacity-0, .link-underline-opacity-75-hover, .link-offset-2;
 }
 
 .link-show-title {
