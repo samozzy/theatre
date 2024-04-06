@@ -3,6 +3,27 @@
 
 @import "bootstrap_variables";
 
+$colour-midnight: rgb(16 23 32 / 80%);
+$colour-midnight-full: rgb(16 23 32);
+$colour-midnight-light: rgb(145 170 195);
+
+$color-stripe-navy: rgb(5 10 18);
+$color-stripe-purple: rgb(24 5 32);
+
+$photo-frame: rgb(176 188 255 / 15%);
+.bg-midnight {
+    background: $colour-midnight-full;
+}
+.bg-stripe-navy {
+    background: $color-stripe-navy;
+}
+.bg-stripe-purple {
+    background: $color-stripe-purple;
+}
+.photo-frame {
+    background-color: $photo-frame !important;
+}
+
 .category-title {
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -111,19 +132,23 @@
         content: '';
         position: absolute;
         top: 0; left: 0; bottom: 0; right: 0;
-        background: rgb(70 0 155 / 70%);
+        background: $colour-midnight;
     }
     @extend .pb-4;
 }
+
 .carousel {
-    background: gray;
     .carousel-item img {
         object-fit: contain;
+        @extend .mx-auto, .my-auto;
     }
 }
 .carousel-thumbnail {
     object-fit: cover;
     cursor: pointer;
+}
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    filter: none !important;
 }
 
 .lead a {
@@ -140,7 +165,7 @@
 @import "bootstrap/images";
 @import "bootstrap/containers";
 @import "bootstrap/grid";
-// @import "bootstrap/tables";
+@import "bootstrap/tables";
 // @import "bootstrap/forms";
 @import "bootstrap/buttons";
 @import "bootstrap/transitions";
