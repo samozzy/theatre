@@ -3,7 +3,7 @@ layout: outer
 ---
 {% contentfor hero-image %}
   <div class="row vh-100 hero-image" style="background-image:url({% link static/img/the-effect.jpg %});">
-    <div class="col-12 col-md-10 col-lg-9 col-xl-8 mt-5 pt-5 mt-xl-auto mb-xl-auto pt-xl-0 pb-lg-5 mx-auto mx-lg-1 ms-lg-auto text-center text-lg-end text-light words">
+    <div class="col-12 col-md-10 col-lg-9 col-xl-8 mt-5 pt-5 mt-xl-auto mb-xl-auto pt-xl-0 pb-lg-5 mx-auto mx-lg-1 ms-lg-auto text-center text-lg-end words">
       {{ content | markdownify }}
     </div>
   </div>
@@ -41,8 +41,8 @@ layout: outer
         {% endfor %}
         {% if role_projects.size > 6 %}
           <div class="col-12 col-md-6 offset-md-3 col-xl-4 offset-xl-4 text-center px-4">
-            <a class="btn-show-more btn btn-outline-primary w-100 rounded-0" href="{{ role.name | datapage_url: "" }}">
-              See all
+            <a class="btn-show-more btn btn-outline-light w-100 rounded-0 fw-bold" href="{{ role.name | datapage_url: "" }}">
+              Show more
             </a>
           </div>
         {% endif %}
