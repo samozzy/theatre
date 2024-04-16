@@ -13,7 +13,7 @@ hero_image: "/static/shows/2021-04-drag-quiz/hero.jpg"
 	<div class="container-fluid bg-stripe-purple p-4 pt-5">
 		<div class="row">
 			{% for project in role_projects %}
-				<div class="card-col card-col-{{ role_name | slugify }} col-12 col-md-6 col-xl-4 mb-4">
+				<div class="card-col card-col-{{ role_name | slugify }} card-col-project">
 					{% include show/show-card.html project=project %}
 				</div>
 			{% endfor %}

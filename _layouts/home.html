@@ -35,7 +35,7 @@ layout: outer
           {% if project.company and project.company != empty %}{% assign has_company = true %}{% else %}{% assign has_company = false %}{% endif %}
           {% if project.venue and project.venue != empty %}{% assign has_venue = true %}{% else %}{% assign has_venue = false %}{% endif %}
 
-          <div class="card-col card-col-{{ role.name | slugify }} col-12 col-md-6 col-xl-4 {% if forloop.index > 6 %}d-none extras{% endif %}">
+          <div class="card-col card-col-{{ role.name | slugify }} card-col-project {% if forloop.index > 6 %}d-none extras{% endif %}">
             {% include show/show-card.html project=project %}
           </div>
         {% endfor %}
