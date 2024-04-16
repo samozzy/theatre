@@ -6,10 +6,10 @@ title: Lighting Design | Sam Osborne
 
 **Sam Osborne**
 
-Lighting Designer
+<a href="{{ 'Lighting Designer' | datapage_url: '' }}" class="link-role-title-home">Lighting Designer</a>
 
-Associate
+<a href="{{ 'Associate' | datapage_url: '' }}" class="link-role-title-home">Associate</a>
 
-Programmer
+<a href="{{ 'Lighting Programmer' | datapage_url: '' }}" class="link-role-title-home">Programmer</a>
 
-Relighter
+<a href="{{ 'Relighter' | datapage_url: '' }}" class="link-role-title-home">Relighter</a>
