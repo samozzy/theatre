@@ -1,0 +1,21 @@
+{% assign role = include.role %}
+<thead><tr>
+	<th class="fs-3 pt-4" colspan="3" id="{{ role.name | slugify }}">{{ role.display | default: role.name }}</th>
+	<th class="text-end"><a href="#top" class="link-hover">Top</a></th>
+</tr></thead>
+{% assign role_projects = site.data.projects | where_exp: "project", "project.role contains role.name" | sort: "date" | reverse %}
+<tbody class="table-group-divider">
+	{% for project in role_projects %}
+		<tr>
+			<td>{{ project.date | date: "%B %Y" }}</td>
+			<td>
+				{% if project.photos != false %}<a class="link-show-title fw-bold" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">{{ project.title }}</a>
+				{% else %}<span class="fw-medium">{{ project.title }}</span>{% endif %}
+				{% if project.original_designer %}<br>LD: {{ project.original_designer }}{% endif %}</td>
+			<td>{{ project.company }}{% if project.venue and project.company and project.venue != project.company %} - {% endif %}{% if project.venue != project.company %}{{ project.venue }}{% endif %}</td>
+			<td>
+				{% if project.photos != false %}<a class="link-hover fw-medium" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">See more</a>{% endif %}
+			</td>
+		</tr>
+	{% endfor %}
+</tbody>

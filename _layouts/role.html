@@ -18,6 +18,13 @@ hero_image: "/static/shows/2021-04-drag-quiz/hero.jpg"
 				</div>
 			{% endfor %}
 		</div>
+		<div class="row">
+			<div class="table-responsive-lg">
+				<table class="table mx-auto" style="--bs-table-bg: none;">
+					{% include show/show-table.html role=role %}
+				</table>
+			</div>
+		</div>
 	</div>
 
 {% endcontentfor %}
