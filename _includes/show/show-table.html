@@ -12,7 +12,7 @@
 				{% if project.photos != false %}<a class="link-show-title fw-bold" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">{{ project.title }}</a>
 				{% else %}<span class="fw-medium">{{ project.title }}</span>{% endif %}
 				{% if project.original_designer %}<br>LD: {{ project.original_designer }}{% endif %}</td>
-			<td>{{ project.company }}{% if project.venue and project.company and project.venue != project.company %} - {% endif %}{% if project.venue != project.company %}{{ project.venue }}{% endif %}</td>
+			<td>{{ project.company }}{% if project.venue and project.company and project.venue != project.company %} <span class="d-none d-md-inline">-</span><br class="d-block d-md-none"> {% endif %}{% if project.venue != project.company %}{{ project.venue }}{% endif %}</td>
 			<td>
 				{% if project.photos != false %}<a class="link-hover fw-medium" href="{{ project.title | datapage_url: 'show' | prepend: "/" }}">See more</a>{% endif %}
 			</td>

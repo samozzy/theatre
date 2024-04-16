@@ -12,7 +12,12 @@ layout: default
 	<div class="row" id="credits_by_role">
 		<div class="col-12 col-lg-10 offset-lg-1">
 			{% assign roles = site.data.roles | sort: "order" %}
-			<h5 class="text-center my-4 d-flex flex-row justify-content-between px-2">{% for role in roles %}<a href="#{{ role.name | slugify }}" class="link-hover">{{ role.display | default: role.name }}</a> {% unless forloop.last %}| {% endunless %}{% endfor %}</h5>
+			<h5 class="text-center my-4 d-md-flex flex-row justify-content-between px-2">
+				{% for role in roles %}
+					<a href="#{{ role.name | slugify }}" class="link-hover pb-2 pb-md-0 px-2 d-inline-block">{{ role.display | default: role.name }}</a> 
+					{% unless forloop.last %}<span class="d-none d-md-inline">|</span> <br class="d-block d-md-none"> {% endunless %}
+				{% endfor %}
+			</h5>
 			<div class="table-responsive-lg">
 				<table class="table mx-auto">
 				{% for role in roles %}
