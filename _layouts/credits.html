@@ -1,23 +1,12 @@
 ---
-layout: outer
+layout: default
 ---
-
-{% contentfor hero-image %}
-<div class="row vh-50 show-hero-image" style="background-image:url({{- page.hero_image | default: '/static/img/the-effect.jpg' | strip -}});">
-	{% include nav.html %}
-	<div class="order-2 order-md-1 col-12 col-md-10 col-lg-9 col-xl-8 mt-5 offset-md-1 offset-xl-2 pt-5 text-center text-light words">
-		<h1 class="display-1 fw-regular">
-			{{ page.title }}
-		</h1>
-	</div>
-</div>
-{% endcontentfor %}
 
 {% contentfor content %}
 <div class="container py-4">
 	<div class="row" id="top">
 		<div class="col-12 col-md-8 col-xl-7 mx-auto text-center">
-			<btn class="btn btn-primary btn-lg rounded-0 mx-2" id="btn_by_role">By Role</btn> <btn class="btn btn-outline-primary btn-lg rounded-0 mx-2" id="btn_by_date">By Date</btn>
+			<btn class="btn btn-light btn-lg rounded-0 mx-2" id="btn_by_role">By Role</btn> <btn class="btn btn-outline-light btn-lg rounded-0 mx-2" id="btn_by_date">By Date</btn>
 		</div>
 	</div>
 	<div class="row" id="credits_by_role">
@@ -73,18 +62,18 @@ layout: outer
 	document.getElementById('btn_by_role').addEventListener('click', function(){
 		document.getElementById('credits_by_role').classList.remove('d-none');
 		document.getElementById('credits_by_date').classList.add('d-none');
-		document.getElementById('btn_by_role').classList.add('btn-primary');
-		document.getElementById('btn_by_role').classList.remove('btn-outline-primary')
-		document.getElementById('btn_by_date').classList.remove('btn-primary');
-		document.getElementById('btn_by_date').classList.add('btn-outline-primary')
+		document.getElementById('btn_by_role').classList.add('btn-light');
+		document.getElementById('btn_by_role').classList.remove('btn-outline-light')
+		document.getElementById('btn_by_date').classList.remove('btn-light');
+		document.getElementById('btn_by_date').classList.add('btn-outline-light')
 	})
 	document.getElementById('btn_by_date').addEventListener('click', function(){
 		document.getElementById('credits_by_role').classList.add('d-none');
 		document.getElementById('credits_by_date').classList.remove('d-none');	
-		document.getElementById('btn_by_date').classList.add('btn-primary')
-		document.getElementById('btn_by_date').classList.remove('btn-outline-primary')
-		document.getElementById('btn_by_role').classList.remove('btn-primary');
-		document.getElementById('btn_by_role').classList.add('btn-outline-primary')	
+		document.getElementById('btn_by_date').classList.add('btn-light')
+		document.getElementById('btn_by_date').classList.remove('btn-outline-light')
+		document.getElementById('btn_by_role').classList.remove('btn-light');
+		document.getElementById('btn_by_role').classList.add('btn-outline-light')	
 	})
 </script>
 {% endcontentfor %}
