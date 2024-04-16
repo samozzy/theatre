@@ -19,10 +19,12 @@ hero_image: "/static/shows/2021-04-drag-quiz/hero.jpg"
 			{% endfor %}
 		</div>
 		<div class="row">
-			<div class="table-responsive-lg">
-				<table class="table mx-auto" style="--bs-table-bg: none;">
-					{% include show/show-table.html role=role %}
-				</table>
+			<div class="col-12 col-md-10 col-lg-8 offset-md-1 offset-lg-2">
+				<div class="table-responsive-lg">
+					<table class="table mx-auto" style="--bs-table-bg: none;">
+						{% include show/show-table.html role=role %}
+					</table>
+				</div>
 			</div>
 		</div>
 	</div>
