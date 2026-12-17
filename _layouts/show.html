@@ -34,52 +34,55 @@ layout: outer
 
 {% contentfor content %}
 	<div class="container-fluid py-4 bg-stripe-navy">
-		<div class="row">
-			<div class="col-12 col-md-8 col-xl-7 mx-auto">
-				{% capture photo_path %}static/shows/{{ page.date | date: '%Y-%m' }}-{{ page.photos_dir | default: page.title | slugify: 'latin' }}{% endcapture %}
-				{% assign photo_set = '' | split : '' %}
-				{% directory path: '{{ photo_path }}' %}
-					{% assign photo_set = photo_set | push: file.url %}
-				{% enddirectory %}
-				{% assign show_slug = page.title | slugify | replace: '-', '_' %}
-				<div id="{{ show_slug }}_carousel" class="carousel slide">
-					<div class="carousel-inner">
+		<div class="container-lg">
+			<div class="row mx-5">
+				<div class="col-11 col-sm-10 col-md-8 col-xl-8 order-1 order-xl-2 mx-auto">
+					{% capture photo_path %}static/shows/{{ page.date | date: '%Y-%m' }}-{{ page.photos_dir | default: page.title | slugify: 'latin' }}{% endcapture %}
+					{% assign photo_set = '' | split : '' %}
+					{% directory path: '{{ photo_path }}' %}
+						{% assign photo_set = photo_set | push: file.url %}
+					{% enddirectory %}
+					{% assign show_slug = page.title | slugify | replace: '-', '_' %}
+					<div id="{{ show_slug }}_carousel" class="carousel slide">
+						<div class="carousel-inner">
+							{% for photo in photo_set %}
+								<div class="carousel-item {% if forloop.first %}active{% endif %}">
+									<div class="ratio ratio-4x3">
+										<img src="{{ photo }}" class="d-block w-100">
+									</div>
+								</div>
+							{% endfor %}
+						</div>
+						<button class="carousel-control-prev" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="prev">
+							<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Previous</span>
+						</button>
+						<button class="carousel-control-next" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="next">
+							<span class="carousel-control-next-icon" aria-hidden="true"></span>
+							<span class="visually-hidden">Next</span>
+						</button>
+					</div>
+					<div class="row my-3 py-2">
 						{% for photo in photo_set %}
-							<div class="carousel-item {% if forloop.first %}active{% endif %}">
-								<div class="ratio ratio-4x3">
-									<img src="{{ photo }}" class="d-block w-100">
+							<div class="col-2 mb-2">
+								<div class="ratio ratio-1x1">
+									<img src="{{ photo }}" class="carousel-thumbnail" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide-to="{{ forloop.index0 }}">
 								</div>
 							</div>
 						{% endfor %}
 					</div>
-					<button class="carousel-control-prev" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="prev">
-						<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-						<span class="visually-hidden">Previous</span>
-					</button>
-					<button class="carousel-control-next" type="button" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide="next">
-						<span class="carousel-control-next-icon" aria-hidden="true"></span>
-						<span class="visually-hidden">Next</span>
-					</button>
 				</div>
-				<div class="row my-3 py-2">
-					{% for photo in photo_set %}
-						<div class="col-2 mb-2">
-							<div class="ratio ratio-1x1">
-								<img src="{{ photo }}" class="carousel-thumbnail" data-bs-target="#{{ show_slug }}_carousel" data-bs-slide-to="{{ forloop.index0 }}">
-							</div>
-						</div>
-					{% endfor %}
-				</div>
-				<div class="row">
-					<div class="col-12">
-						<p class="lead">{{ page.company | default: page.venue }}</p>
-						<p>{% if page.venue and page.company and page.company != page.venue %}{{ page.venue }} <br> {% endif %}{{ page.date | date: "%B %Y" }}</p>
-						<ul class="list-unstyled">
-							{% for person in page.team %}
-								<li><strong>{{ person.role }}:</strong> {{ person.name }}</li>
-							{% endfor %}
-						</ul>
-					</div>
+				<div class="col-12 col-xl-4 order-2 order-xl-1">
+					<p class="lead">{{ page.company | default: page.venue }}</p>
+					<p>{% if page.venue and page.company and page.company != page.venue %}{{ page.venue }} <br> {% endif %}{{ page.date | date: "%B %Y" }}</p>
+					<ul class="list-unstyled">
+						{% if page.original_designer and page.original_designer != empty %}
+							<li><strong>Lighting Designer:</strong> {{ page.original_designer }}</p>
+						{% endif %}
+						{% for person in page.team %}
+							<li><strong>{{ person.role }}:</strong> {{ person.name }}</li>
+						{% endfor %}
+					</ul>
 				</div>
 			</div>
 		</div>
