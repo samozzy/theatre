@@ -2,8 +2,8 @@
 layout: outer
 ---
 {% contentfor hero-image %}
-  <div class="row vh-100 hero-image" style="background-image:url({% link static/img/the-effect.jpg %});">
-    <div class="col-12 col-md-10 col-lg-9 col-xl-8 mt-5 pt-5 mt-xl-auto mb-xl-auto pt-xl-0 pb-lg-5 mx-auto mx-lg-1 ms-lg-auto text-center text-lg-end words">
+  <div class="row hero-image" style="background-image:url({% link static/header/header.jpg %});">
+     <div class="col-12 col-xl-8 col-lg-9 col-md-10 mt-5 py-5 mx-auto text-center words">
       {{ content | markdownify }}
     </div>
   </div>
@@ -28,24 +28,22 @@ layout: outer
         <div class="col-12">
           <h3 class="text-center category-title fs-2 mb-0"><a href="{{ role.name | datapage_url: "" }}" class="link-role-title">{{ role_name }}</a></h3>
         </div>
+        <div class="row">
+          {% for project in role_projects %}
+            {% assign project_link = project.title | datapage_url: 'show' | prepend: site.baseurl %}
+            {% if project.company and project.company != empty %}{% assign has_company = true %}{% else %}{% assign has_company = false %}{% endif %}
+            {% if project.venue and project.venue != empty %}{% assign has_venue = true %}{% else %}{% assign has_venue = false %}{% endif %}
 
-        {% for project in role_projects %}
-
-          {% assign project_link = project.title | datapage_url: 'show' | prepend: site.baseurl %}
-          {% if project.company and project.company != empty %}{% assign has_company = true %}{% else %}{% assign has_company = false %}{% endif %}
-          {% if project.venue and project.venue != empty %}{% assign has_venue = true %}{% else %}{% assign has_venue = false %}{% endif %}
-
-          <div class="card-col card-col-{{ role.name | slugify }} card-col-project {% if forloop.index > 6 %}d-none extras{% endif %}">
-            {% include show/show-card.html project=project %}
-          </div>
-        {% endfor %}
-        {% if role_projects.size > 6 %}
-          <div class="col-12 col-md-6 offset-md-3 col-xl-4 offset-xl-4 text-center px-4">
-            <a class="btn-show-more btn btn-outline-light w-100 rounded-0 fw-bold" href="{{ role.name | datapage_url: "" }}">
-              Show more
-            </a>
-          </div>
-        {% endif %}
+            <div class="card-col card-col-{{ role.name | slugify }} card-col-project {% if forloop.index > 6 %}d-none extras{% endif %}">
+              {% include show/show-card.html project=project %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="col-12 col-md-6 offset-md-3 col-xl-4 offset-xl-4 text-center px-4 clearfix">
+          <a class="btn-show-more btn btn-outline-light w-100 rounded-0 fw-bold" href="{{ role.name | datapage_url: "" }}">
+            Show more
+          </a>
+        </div>
       </div>
     {% endfor %}
   </div>
