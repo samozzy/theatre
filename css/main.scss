@@ -94,6 +94,14 @@ $photo-frame: rgb(176 188 255 / 15%);
 .vh-75 {
     min-height: 75vh !important;
 }
+.hero-image {
+    @include media-breakpoint-down(lg){
+        min-height: 100vh !important;
+    }
+    @include media-breakpoint-up(lg){
+        min-height: 75vh !important;
+    }
+}
 
 .hero-image, .show-hero-image {
     background-repeat: no-repeat;
