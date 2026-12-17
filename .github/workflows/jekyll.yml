@@ -11,7 +11,7 @@ jobs:
     steps:
       ### PREP ###
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
         with:
           persist-credentials: false # needed for JamesIves/github-pages-deploy-action
 
@@ -22,7 +22,7 @@ jobs:
           ruby-version: 2.7
       - name: Cache Ruby gems
         id: cache-gems
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: vendor/bundle
           key: ${{ runner.os }}-gems-1-${{ hashFiles('Gemfile.lock') }}
