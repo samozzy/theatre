@@ -207,6 +207,11 @@ $photo-frame: rgb(176 188 255 / 15%);
         text-decoration: underline;
     }
 }
+.show-table-group td {
+    @include media-breakpoint-down(sm){
+        font-size: $small-font-size;
+    }
+}
 
 // Layout & components
 @import "bootstrap/root";
