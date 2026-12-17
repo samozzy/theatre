@@ -62,9 +62,13 @@ $photo-frame: rgb(176 188 255 / 15%);
 }
 .link-role-title-home {
     @extend .link-role-title;
+    text-decoration: none;
     &:hover {
         --bs-link-underline-opacity: 0.3 !important;
+        text-decoration: underline;
     }
+    line-height: 1.1;
+    @extend .pb-4, .pb-lg-5;
 }
 
 /*!
