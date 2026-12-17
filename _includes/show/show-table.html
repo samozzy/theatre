@@ -4,7 +4,7 @@
 	<th class="text-end"><a href="#top" class="link-hover">Top</a></th>
 </tr></thead>
 {% assign role_projects = site.data.projects | where_exp: "project", "project.role contains role.name" | sort: "date" | reverse %}
-<tbody class="table-group-divider">
+<tbody class="table-group-divider show-table-group">
 	{% for project in role_projects %}
 		<tr>
 			<td>{{ project.date | date: "%B %Y" }}</td>
