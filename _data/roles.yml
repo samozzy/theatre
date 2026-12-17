@@ -1,12 +1,17 @@
 - name: Lighting Designer
   order: 1
+  has_role: true
 - name: Associate
   display: Associate Lighting Designer 
   lookup: Associate LD
   order: 2
+  has_role: true
 - name: Lighting Programmer 
   order: 3
+  has_role: true
 - name: Relighter
   order: 4
-- name: Production Manager
+  has_role: true
+- name: Show Control Programmer
   order: 5
+  has_role: true
