@@ -141,11 +141,8 @@ $photo-frame: rgb(176 188 255 / 15%);
         -webkit-text-fill-color: transparent;
     }
 }
-.hero-image {
+.hero-image-gradient {
     background-position: -25vw 15%;
-    @include media-breakpoint-down(sm){
-        background-position: 45% 15%;
-    }
 
     &::after {
         content: '';
@@ -160,7 +157,23 @@ $photo-frame: rgb(176 188 255 / 15%);
         @include media-breakpoint-up(xl){
             mix-blend-mode: color-burn;
         }
-        // lower: something else 
+    }
+}
+
+.hero-image {
+    background-position: 0;
+    @include media-breakpoint-up(lg){
+        background-position: center center;
+    }
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0; 
+        bottom: 0;
+        right: 0;
+        background: $colour-midnight;
+        opacity: 0.8;
     }
 }
 .show-hero-image {
