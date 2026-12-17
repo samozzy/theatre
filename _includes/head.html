@@ -9,7 +9,12 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
 
-
-    <title>{{ page.title | default: site.title }}</title>
+    {% if page.has_role %}
+      {% assign role = site.data.roles | where_exp: "role", "role.name == page.title" | first %}
+      {% assign role_name = role.display | default: role.name %}
+      <title>{{ role_name }} | {{ site.title }}</title>
+    {% else %}
+      <title>{{ page.title | default: site.title }} {% if page.title %}| {{ site.title }}{% endif %}</title>
+    {% endif %}
   </head>
   <body class="d-flex flex-column h-100">
